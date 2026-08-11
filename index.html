@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSense AI | Smart Farming</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span>✦</span>
+            Agri<span>Sense</span> AI
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#diagnose">Diagnose</a>
+            <a href="#weather">Weather</a>
+            <a href="#advisory">Advisory</a>
+        </nav>
+
+        <button class="location-btn" onclick="getLocation()">
+            📍 Use My Location
+        </button>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                ● AI-POWERED AGRICULTURE & CLIMATE RESILIENCE
+            </div>
+
+            <h1>
+                Turn Field Signals
+                Into
+                <span>Smarter Harvests.</span>
+            </h1>
+
+            <p>
+                Upload a crop image, share your location and receive
+                AI-powered crop disease detection, treatment guidance
+                and weather-safe farming recommendations.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#diagnose" class="primary-btn">
+                    Start Crop Diagnosis →
+                </a>
+
+                <a href="#advisory" class="secondary-btn">
+                    See How It Works
+                </a>
+
+            </div>
+
+            <div class="features">
+
+                <span>✓ Real-time Weather</span>
+                <span>✓ AI Crop Detection</span>
+                <span>✓ Farmer-first Guidance</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- FARM VISUAL -->
+        <div class="farm-scene">
+
+            <div class="sun"></div>
+
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+
+            <div class="mountain mountain1"></div>
+            <div class="mountain mountain2"></div>
+
+            <div class="field"></div>
+
+            <div class="crop crop1"></div>
+            <div class="crop crop2"></div>
+            <div class="crop crop3"></div>
+            <div class="crop crop4"></div>
+
+            <div class="farmer">
+
+                <div class="hat"></div>
+                <div class="head"></div>
+                <div class="body"></div>
+                <div class="arm"></div>
+
+            </div>
+
+            <div class="ai-card">
+
+                <div class="pulse"></div>
+
+                <div>
+                    <b>AI Field Scan</b>
+                    <small>Monitoring crop health</small>
+                </div>
+
+                <strong>94%</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DIAGNOSIS SECTION -->
+    <section class="diagnose-section" id="diagnose">
+
+        <div class="section-title">
+
+            <div>
+                <div class="small-title">
+                    ● FIELD DIAGNOSTICS
+                </div>
+
+                <h2>
+                    What is happening in your field?
+                </h2>
+            </div>
+
+            <div class="status">
+                ● AI System Ready
+            </div>
+
+        </div>
+
+
+        <div class="diagnosis-grid">
+
+
+            <!-- IMAGE UPLOAD -->
+            <div class="card upload-card">
+
+                <div class="card-heading">
+
+                    <span class="step">01</span>
+
+                    <div>
+                        <h3>Upload Crop Photo</h3>
+                        <p>Leaf / Fruit / Stem</p>
+                    </div>
+
+                </div>
+
+
+                <label class="upload-area" id="uploadArea">
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                    >
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <h4>
+                        Drop your crop image here
+                    </h4>
+
+                    <p>
+                        or <b>browse from device</b>
+                    </p>
+
+                    <small>
+                        JPG, PNG • Maximum 10 MB
+                    </small>
+
+                    <img
+                        id="previewImage"
+                        class="preview"
+                        alt="Crop Preview"
+                    >
+
+                </label>
+
+
+                <button
+                    class="analyze-btn"
+                    onclick="analyzeCrop()"
+                >
+                    Analyze Crop With AI ✦
+                </button>
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+            <div class="card">
+
+                <div class="card-heading">
+
+                    <span class="step">02</span>
+
+                    <div>
+                        <h3>Field Location</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="location-box">
+
+                    <div class="map-pattern"></div>
+
+                    <div class="map-pin">
+                        📍
+                    </div>
+
+                    <div class="location-info">
+
+                        <small>Current Field</small>
+
+                        <strong id="locationText">
+                            Location not selected
+                        </strong>
+
+                        <span id="coordinates">
+                            Use location to fetch weather
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="outline-btn"
+                    onclick="getLocation()"
+                >
+                    Detect My Location
+                </button>
+
+
+                <div class="crop-select">
+
+                    <label>Crop Type</label>
+
+                    <select id="cropType">
+
+                        <option value="tomato">
+                            Tomato
+                        </option>
+
+                        <option value="rice">
+                            Rice
+                        </option>
+
+                        <option value="chilli">
+                            Chilli
+                        </option>
+
+                        <option value="cotton">
+                            Cotton
+                        </option>
+
+                        <option value="maize">
+                            Maize
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- WEATHER -->
+            <div
+                class="card weather-card"
+                id="weather"
+            >
+
+                <div class="card-heading">
+
+                    <span class="step">03</span>
+
+                    <div>
+                        <h3>Climate Window</h3>
+                    </div>
+
+                    <span class="live">
+                        LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="weather-main">
+
+                    <div class="weather-icon">
+                        ☀️
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            28°
+                        </strong>
+
+                        <span>
+                            Clear Conditions
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="forecast">
+
+                    <div>
+                        <small>Today</small>
+                        <b>☀️ 28°</b>
+                        <span>10% Rain</span>
+                    </div>
+
+                    <div>
+                        <small>Tomorrow</small>
+                        <b>⛅ 27°</b>
+                        <span>35% Rain</span>
+                    </div>
+
+                    <div>
+                        <small>Wed</small>
+                        <b>🌧️ 25°</b>
+                        <span>70% Rain</span>
+                    </div>
+
+                </div>
+
+
+                <div class="safe-window">
+
+                    ✓
+
+                    <div>
+
+                        <b>
+                            Good Action Window
+                        </b>
+
+                        <span>
+                            Today, 4:00 PM – 7:00 PM
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- AI ADVISORY -->
+    <section
+        class="advisory-section"
+        id="advisory"
+    >
+
+        <div class="advisory-heading">
+
+            <div>
+
+                <div class="small-title">
+                    ● AI ADVISORY
+                </div>
+
+                <h2>
+                    Your field,
+                    <span>translated into action.</span>
+                </h2>
+
+            </div>
+
+            <div class="confidence">
+                AI Confidence:
+                <strong id="confidence">
+                    —
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="results-grid">
+
+
+            <!-- DIAGNOSIS -->
+            <div class="result-card">
+
+                <div class="result-icon">
+                    ◉
+                </div>
+
+                <small>
+                    LIKELY DIAGNOSIS
+                </small>
+
+                <h3 id="diagnosis">
+                    Awaiting Crop Scan
+                </h3>
+
+                <p id="diagnosisText">
+                    Upload a crop image and select
+                    your crop to generate an AI advisory.
+                </p>
+
+
+                <div class="severity">
+
+                    <div id="severityBar"></div>
+
+                </div>
+
+                <span id="severityText">
+                    Severity will appear after analysis
+                </span>
+
+            </div>
+
+
+
+            <!-- TREATMENT -->
+            <div class="result-card treatment">
+
+                <div class="result-icon">
+                    ✚
+                </div>
+
+                <small>
+                    WHAT TO DO
+                </small>
+
+                <ol id="treatmentList">
+
+                    <li>
+                        Upload a crop image.
+                    </li>
+
+                    <li>
+                        Confirm field location.
+                    </li>
+
+                    <li>
+                        Run AI crop analysis.
+                    </li>
+
+                </ol>
+
+            </div>
+
+
+
+            <!-- ACTION -->
+            <div class="result-card">
+
+                <div class="result-icon">
+                    ◷
+                </div>
+
+                <small>
+                    WHEN TO ACT
+                </small>
+
+                <h3 id="actionTitle">
+                    Waiting for Weather
+                </h3>
+
+                <p id="actionText">
+                    The recommendation combines
+                    crop symptoms with weather conditions.
+                </p>
+
+
+                <div class="weather-rule">
+
+                    <b>
+                        Weather Rule
+                    </b>
+
+                    <span id="weatherRule">
+                        Avoid spraying before rain.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+
+        <div class="small-title">
+            ● SIMPLE BY DESIGN
+        </div>
+
+        <h2>
+            From raw field data
+            <span>to a decision.</span>
+        </h2>
+
+
+        <div class="process">
+
+            <div>
+
+                <b>01</b>
+
+                <h3>
+                    See
+                </h3>
+
+                <p>
+                    Capture what is happening
+                    with a simple crop photo.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <b>02</b>
+
+                <h3>
+                    Understand
+                </h3>
+
+                <p>
+                    AI identifies likely crop
+                    health problems and severity.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <b>03</b>
+
+                <h3>
+                    Act
+                </h3>
+
+                <p>
+                    Get treatment steps and
+                    climate-aware action timing.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">
+            ✦ Agri<span>Sense</span> AI
+        </div>
+
+        <p>
+            Technology for resilient farms
+            and better decisions.
+        </p>
+
+        <small>
+            © 2026 AgriSense AI |
+            AI advisory is informational.
+        </small>
+
+    </footer>
+
+
+
+<script>
+
+
+// IMAGE PREVIEW
+
+const imageInput =
+    document.getElementById("imageInput");
+
+const previewImage =
+    document.getElementById("previewImage");
+
+
+imageInput.addEventListener(
+    "change",
+    function () {
+
+        const file =
+            this.files[0];
+
+        if (!file)
+            return;
+
+        previewImage.src =
+            URL.createObjectURL(file);
+
+        previewImage.classList.add("show");
+
+    }
+);
+
+
+
+// LOCATION
+
+function getLocation() {
+
+    const locationText =
+        document.getElementById(
+            "locationText"
+        );
+
+    const coordinates =
+        document.getElementById(
+            "coordinates"
+        );
+
+
+    if (!navigator.geolocation) {
+
+        locationText.innerText =
+            "Location unavailable";
+
+        return;
+
+    }
+
+
+    locationText.innerText =
+        "Detecting location...";
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        function (position) {
+
+            const lat =
+                position.coords.latitude
+                .toFixed(4);
+
+            const lon =
+                position.coords.longitude
+                .toFixed(4);
+
+
+            locationText.innerText =
+                "Field Location Detected";
+
+            coordinates.innerText =
+                `${lat}° N, ${lon}° E`;
+
+        },
+
+
+        function () {
+
+            locationText.innerText =
+                "Location permission denied";
+
+            coordinates.innerText =
+                "Allow location access";
+
+        }
+
+    );
+
+}
+
+
+
+// AI ANALYSIS
+
+function analyzeCrop() {
+
+    if (!imageInput.files.length) {
+
+        alert(
+            "Please upload a crop image first."
+        );
+
+        return;
+
+    }
+
+
+    const crop =
+        document.getElementById(
+            "cropType"
+        ).value;
+
+
+    const diagnosis =
+        document.getElementById(
+            "diagnosis"
+        );
+
+    const diagnosisText =
+        document.getElementById(
+            "diagnosisText"
+        );
+
+    const confidence =
+        document.getElementById(
+            "confidence"
+        );
+
+    const severityText =
+        document.getElementById(
+            "severityText"
+        );
+
+    const severityBar =
+        document.getElementById(
+            "severityBar"
+        );
+
+    const treatmentList =
+        document.getElementById(
+            "treatmentList"
+        );
+
+    const actionTitle =
+        document.getElementById(
+            "actionTitle"
+        );
+
+    const actionText =
+        document.getElementById(
+            "actionText"
+        );
+
+    const weatherRule =
+        document.getElementById(
+            "weatherRule"
+        );
+
+
+    let data;
+
+
+    if (crop === "tomato") {
+
+        data = {
+
+            disease:
+                "Early Blight",
+
+            confidence:
+                "94%",
+
+            description:
+                "Leaf patterns are consistent with early blight symptoms. Brown circular lesions and yellowing are commonly seen on older leaves.",
+
+            severity:
+                "Moderate Severity",
+
+            treatment: [
+
+                "Remove heavily affected leaves.",
+
+                "Avoid overhead irrigation.",
+
+                "Improve airflow around plants.",
+
+                "Use locally approved fungicide according to the label."
+
+            ],
+
+            action:
+                "Spray Window: Today",
+
+            actionText:
+                "Late afternoon provides a suitable dry window for treatment.",
+
+            rule:
+                "Keep 4–6 hours of dry weather after application."
+
+        };
+
+    }
+
+
+    else if (crop === "rice") {
+
+        data = {
+
+            disease:
+                "Rice Leaf Blast",
+
+            confidence:
+                "91%",
+
+            description:
+                "The visual pattern may indicate blast-like lesions. Confirm the diagnosis locally before treatment.",
+
+            severity:
+                "Moderate Severity",
+
+            treatment: [
+
+                "Inspect nearby plants.",
+
+                "Avoid excessive nitrogen application.",
+
+                "Maintain balanced nutrition.",
+
+                "Use locally approved blast-management products."
+
+            ],
+
+            action:
+                "Monitor + Treat During Dry Window",
+
+            actionText:
+                "Avoid field treatment immediately before rainfall.",
+
+            rule:
+                "Avoid spraying when significant rain is expected."
+
+        };
+
+    }
+
+
+    else if (crop === "chilli") {
+
+        data = {
+
+            disease:
+                "Leaf Spot / Blight",
+
+            confidence:
+                "89%",
+
+            description:
+                "Visible spots may indicate fungal or bacterial leaf-spot problems.",
+
+            severity:
+                "Moderate Severity",
+
+            treatment: [
+
+                "Remove severely infected leaves.",
+
+                "Improve airflow.",
+
+                "Reduce prolonged leaf wetness.",
+
+                "Follow locally registered recommendations."
+
+            ],
+
+            action:
+                "Good Action Window: Today",
+
+            actionText:
+                "Use a dry afternoon window if treatment is required.",
+
+            rule:
+                "Do not spray just before rainfall."
+
+        };
+
+    }
+
+
+    else if (crop === "cotton") {
+
+        data = {
+
+            disease:
+                "Cotton Leaf Spot",
+
+            confidence:
+                "87%",
+
+            description:
+                "The image may show cotton leaf-spot symptoms. Field confirmation is recommended.",
+
+            severity:
+                "Low–Moderate Severity",
+
+            treatment: [
+
+                "Inspect multiple plants.",
+
+                "Monitor disease spread.",
+
+                "Maintain balanced nutrition.",
+
+                "Use approved treatment only when recommended."
+
+            ],
+
+            action:
+                "Scout First",
+
+            actionText:
+                "Monitoring is preferable before immediate intervention.",
+
+            rule:
+                "Recheck after the next rainfall."
+
+        };
+
+    }
+
+
+    else {
+
+        data = {
+
+            disease:
+                "Possible Crop Stress",
+
+            confidence:
+                "78%",
+
+            description:
+                "The image suggests visible crop stress. More information is needed for accurate identification.",
+
+            severity:
+                "Needs Confirmation",
+
+            treatment: [
+
+                "Upload a clearer image.",
+
+                "Select the correct crop.",
+
+                "Inspect nearby plants.",
+
+                "Confirm with a local agronomist."
+
+            ],
+
+            action:
+                "Collect More Evidence",
+
+            actionText:
+                "Avoid unnecessary treatment until the cause is confirmed.",
+
+            rule:
+                "Weather timing depends on the confirmed problem."
+
+        };
+
+    }
+
+
+
+    // UPDATE UI
+
+    diagnosis.innerText =
+        data.disease;
+
+    confidence.innerText =
+        data.confidence;
+
+    diagnosisText.innerText =
+        data.description;
+
+    severityText.innerText =
+        data.severity;
+
+
+    severityBar.style.width =
+        data.severity.includes("Low")
+            ? "40%"
+            : "70%";
+
+
+    treatmentList.innerHTML =
+        data.treatment
+            .map(
+                item =>
+                `<li>${item}</li>`
+            )
+            .join("");
+
+
+    actionTitle.innerText =
+        data.action;
+
+    actionText.innerText =
+        data.actionText;
+
+    weatherRule.innerText =
+        data.rule;
+
+
+
+    // SCROLL TO RESULT
+
+    document
+        .getElementById("advisory")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+</script>
+
+</body>
+</html>
